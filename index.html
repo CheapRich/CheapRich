@@ -236,3 +236,21 @@
         category: "Fashion",
         image: "https://ibb.co/h1xB5Dtb",
         link: "https://affiliate.meesho.com/collection/MTE0NjEyNTk6Ojo6OjphdXRvZG0=.“
+  }
+];
+
+const grid = document.getElementById("productGrid");
+if (grid && Array.isArray(products)) {
+  grid.innerHTML = products.map((p) => `
+    <div class="card">
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p><strong>${p.price}</strong> ${p.oldPrice ? `<del>${p.oldPrice}</del>` : ""}</p>
+      <a href="${p.link}" target="_blank">Buy on Meesho</a>
+    </div>
+  `).join("");
+}
+</script>
+</body>
+</html>
