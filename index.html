@@ -241,16 +241,24 @@
 
 const grid = document.getElementById("productGrid");
 if (grid && Array.isArray(products)) {
-  grid.innerHTML = products.map((p) => `
-    <div class="card">
-      ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
-      <img src="${p.image}" alt="${p.name}">
-      <h3>${p.name}</h3>
-      <p><strong>${p.price}</strong> ${p.oldPrice ? `<del>${p.oldPrice}</del>` : ""}</p>
-      <a href="${p.link}" target="_blank">Buy on Meesho</a>
-    </div>
-  `).join("");
+  let html = "";
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    html += '<div class="card">';
+    if (p.badge) {
+      html += '<div class="badge">' + p.badge + "</div>";
+    }
+    html += '<img src="' + p.image + '" alt="' + p.name + '">';
+    html += '<div class="card-body">';
+    html += '<div class="title">' + p.name + "</div>";
+    html += '<div class="price-row">';
+    html += '<span class="price">' + p.price + "</span>";
+    if (p.oldPrice) {
+      html += '<span class="old-price">' + p.oldPrice + "</span>";
+    }
+    html += "</div>";
+    html += '<a class="buy-btn" href="' + p.link + '" target="_blank">Buy on Meesho</a>';
+    html += "</div></div>";
+  }
+  grid.innerHTML = html;
 }
-</script>
-</body>
-</html>
